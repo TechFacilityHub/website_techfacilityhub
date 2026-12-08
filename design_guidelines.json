@@ -1,0 +1,273 @@
+{
+  "project_name": "TF-HUB (Techfacility Hub Private Limited)",
+  "tagline": "Transforming Facility Management Into Smart Digital Solutions",
+  "theme_strategy": {
+    "default_mode": "light",
+    "theme_description": "Clean white and slate backgrounds with deep enterprise navy/electric cyan-blue and precision emerald/mint green accents. Evokes high-trust global infrastructure tech (ServiceNow / MaintainX / Stripe Enterprise hybrid).",
+    "background_base": "#FFFFFF",
+    "background_subtle": "#F8FAFC",
+    "surface_card": "#FFFFFF",
+    "surface_secondary": "#F1F5F9",
+    "surface_dark_contrast": "#0B132B"
+  },
+  "brand_colors": {
+    "primary_blue": {
+      "deep": "#0F172A",
+      "navy": "#1E293B",
+      "enterprise_blue": "#0284C7",
+      "electric_blue": "#2563EB",
+      "cyan_accent": "#06B6D4",
+      "soft_blue_bg": "#EFF6FF"
+    },
+    "signature_green": {
+      "emerald": "#059669",
+      "mint": "#10B981",
+      "neon_leaf": "#22C55E",
+      "soft_green_bg": "#ECFDF5",
+      "border_green": "#A7F3D0"
+    },
+    "gradients": {
+      "brand_circuit": "linear-gradient(135deg, #2563EB 0%, #06B6D4 50%, #10B981 100%)",
+      "blue_to_emerald": "linear-gradient(90deg, #1D4ED8 0%, #0D9488 100%)",
+      "subtle_glow": "radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.08) 0%, rgba(16, 185, 129, 0.05) 50%, transparent 80%)"
+    },
+    "neutrals": {
+      "slate_950": "#020617",
+      "slate_900": "#0F172A",
+      "slate_800": "#1E293B",
+      "slate_700": "#334155",
+      "slate_600": "#475569",
+      "slate_500": "#64748B",
+      "slate_400": "#94A3B8",
+      "slate_300": "#CBD5E1",
+      "slate_200": "#E2E8F0",
+      "slate_100": "#F1F5F9",
+      "slate_50": "#F8FAFC",
+      "pure_white": "#FFFFFF"
+    }
+  },
+  "typography": {
+    "font_family_heading": "Plus Jakarta Sans, Manrope, -apple-system, BlinkMacSystemFont, sans-serif",
+    "font_family_body": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+    "font_family_mono": "'JetBrains Mono', 'Fira Code', monospace",
+    "hierarchy": {
+      "hero_h1": "text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.08]",
+      "section_h2": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 leading-tight",
+      "subsection_h3": "text-xl sm:text-2xl font-semibold tracking-tight text-slate-800",
+      "card_h4": "text-lg sm:text-xl font-semibold text-slate-800",
+      "lead_paragraph": "text-lg sm:text-xl text-slate-600 leading-relaxed max-w-3xl",
+      "body_text": "text-base text-slate-600 leading-normal",
+      "small_caption": "text-xs sm:text-sm font-medium text-slate-500 uppercase tracking-wider"
+    },
+    "rules": [
+      "No generic Inter headers; use Plus Jakarta Sans / Manrope weights 600-800 for titles",
+      "Always tight letter spacing on headlines (tracking-tight)",
+      "Never exceed text-6xl ceiling for H1 on desktop viewports",
+      "Eyebrows must be uppercase with tracking-[0.18em] and text-xs or text-sm font-semibold"
+    ]
+  },
+  "layout_and_grids": {
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "section_spacing": "py-16 sm:py-24 lg:py-32",
+    "bento_grid_mode_a": {
+      "wrapper": "grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-stretch",
+      "hero_card": "md:col-span-8 p-8 sm:p-10 rounded-3xl bg-white border border-slate-200/80 shadow-sm relative overflow-hidden",
+      "tall_sidebar_card": "md:col-span-4 p-8 rounded-3xl bg-slate-900 text-white shadow-xl relative overflow-hidden",
+      "square_card": "md:col-span-6 lg:col-span-4 p-8 rounded-2xl bg-white border border-slate-200/80 shadow-sm",
+      "metric_pill_card": "md:col-span-4 p-6 rounded-2xl bg-gradient-to-br from-blue-50/70 to-emerald-50/70 border border-blue-100"
+    },
+    "horizontal_scroll_modules": {
+      "pattern": "Snap carousel with 20 distinct module cards, responsive view: 3 cards on lg (min-w-[340px]), 2 cards on md, 1 card on mobile",
+      "controls": "Dedicated Prev/Next pagination buttons with slide index dots and category filters (Operations, Assets, Compliance, Intelligence, Energy, Workforce)"
+    }
+  },
+  "brand_identity_and_logo": {
+    "mark_svg_concept": "Circuit-board engineered 'T' mark with interconnected copper-etched pathways transitioning from deep sapphire blue (#2563EB) via tech-cyan (#06B6D4) into precision emerald green (#10B981). Encased in a polished rounded-square frame with subtle micro-nodes.",
+    "brand_name": "TF-HUB",
+    "legal_entity": "Techfacility Hub Private Limited",
+    "slogan": "Transforming Facility Management Into Smart Digital Solutions"
+  },
+  "navigation_system": {
+    "header_type": "Sticky floating bar with crystal glassmorphism (backdrop-blur-xl bg-white/85 border-b border-slate-200/70)",
+    "nav_links": [
+      { "label": "Platform", "href": "/platform", "data_testid": "nav-link-platform" },
+      { "label": "Modules", "href": "/modules", "data_testid": "nav-link-modules" },
+      { "label": "Industries", "href": "/industries", "data_testid": "nav-link-industries" },
+      { "label": "Mobile App", "href": "/mobile-app", "data_testid": "nav-link-mobile" },
+      { "label": "About", "href": "/about", "data_testid": "nav-link-about" },
+      { "label": "Contact", "href": "/contact", "data_testid": "nav-link-contact" }
+    ],
+    "action_buttons": [
+      { "label": "Sign In", "href": "/login", "variant": "ghost", "data_testid": "nav-button-login" },
+      { "label": "Book a Demo", "href": "/book-demo", "variant": "primary_gradient", "data_testid": "nav-button-book-demo" }
+    ]
+  },
+  "core_pages_structure": {
+    "home": {
+      "path": "/",
+      "sections": [
+        "1. Kinetic Hero with split masked typography, real-time KPI telemetry ticker, and interactive 3D-feel multi-layer facility command mockup",
+        "2. Signature On-Load Telemetry Node & System Health Bar",
+        "3. Editorial Infinite Marquee ('The Smart Infrastructure Standard') with tier-1 enterprise credibility metrics",
+        "4. Interactive 20-Module Horizontal Showcase with Category Tabs and detail quick-inspect modal",
+        "5. Asymmetric Bento Grid: AI Preventive Maintenance, Asset Lifecycle Digital Twins, Compliance Vault, Energy Optimization",
+        "6. Industry Solutions Matrix (Hospitals, Commercial Real Estate, Manufacturing & Plants, Luxury Hospitality, Data Centers, Education, Retail Chains)",
+        "7. Real-Time Technician Field View & Mobile QR Barcode Inspection Simulator",
+        "8. High-Trust Quantitative Social Proof & Enterprise SLA Guarantees (SOC2 Type II, ISO 27001, HIPAA Facility Ready)",
+        "9. High-Conversion Demo Booking Terminal + Dual-Tone Deep Slate Footer"
+      ]
+    },
+    "platform": {
+      "path": "/platform",
+      "focus": "Full architectural blueprint of TF-HUB: Cloud IoT Gateways, AI Predictive Diagnostics engine, Dynamic Automated Work Orders, ERP & BMS connectors, Role-based Governance"
+    },
+    "modules": {
+      "path": "/modules",
+      "focus": "Complete catalog of all 20 modules (Asset Tracking, Preventive Maintenance, Smart Ticketing, IoT Telemetry, HVAC & Energy, QR Asset Audits, Vendor Governance, SLA & Escalations, Inventory & Spare Parts, Safety & Incident EHS, Space & Desk Booking, Visitor Management, Cleaning & Janitorial Inspection, Water & Utility Metering, Capital Planning, Document Vault, Fire & Safety Drills, Shift Scheduling, Audit Trail & Compliance, Executive BI Analytics) + dedicated detail drawer/pages"
+    },
+    "industries": {
+      "path": "/industries",
+      "detail_sectors": [
+        "Healthcare & Hospitals (Critical cleanrooms, biomedical asset uptime, JCAHO/NABH compliance)",
+        "Commercial Towers & IT Parks (Tenant comfort, multi-zone HVAC, high-throughput visitor check-ins)",
+        "Manufacturing & Industrial Plants (OEE tracking, zero unplanned line stoppages, vibration IoT)",
+        "Luxury Hospitality & Hotels (Guest room turnaround speed, aesthetic maintenance, kitchen equipment)",
+        "Hyperscale Data Centers (PUE optimization, thermal runaway alerts, critical backup power gen-sets)",
+        "Universities & Campus Infrastructure (Distributed campus asset maps, work permit approvals)",
+        "Retail Chains & Malls (Multi-site remote telemetry, escalators & refrigeration reliability)"
+      ]
+    },
+    "mobile_app": {
+      "path": "/mobile-app",
+      "focus": "Frontline native mobile workforce experience: Offline-first syncing, NFC/QR rapid scan, photo markup with voice notes, geofenced clock-in, one-tap parts inventory deduction"
+    },
+    "about": {
+      "path": "/about",
+      "focus": "Company mission, leadership, enterprise engineering roots, global support footprint, security certifications, and innovation roadmap"
+    },
+    "contact": {
+      "path": "/contact",
+      "focus": "Enterprise sales inquiry, 24/7 mission-critical facility hotline, office locations, partner network"
+    },
+    "book_demo": {
+      "path": "/book-demo",
+      "focus": "Interactive custom demo scheduler with facility type selector, square footage tier selector, primary pain-point checklist, and instant calendar confirmation"
+    },
+    "login": {
+      "path": "/login",
+      "focus": "Enterprise Single Sign-On (SSO - Okta, Azure AD, Google Workspace), MFA authentication, Tenant ID selector, live system status badge"
+    }
+  },
+  "image_urls": {
+    "commercial_skyscrapers": {
+      "primary_hero": "https://images.unsplash.com/photo-1560179707-f14e90ef3623?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1Mjh8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjBjb21tZXJjaWFsJTIwc2t5c2NyYXBlciUyMGFyY2hpdGVjdHVyZSUyMGJ1aWxkaW5nfGVufDB8fHx8MTc5NTk2MTc4M3ww&ixlib=rb-4.1.0&q=85",
+      "stepped_facade": "https://images.unsplash.com/photo-1617761141732-d481912af1a9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1Mjh8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBjb21tZXJjaWFsJTIwc2t5c2NyYXBlciUyMGFyY2hpdGVjdHVyZSUyMGJ1aWxkaW5nfGVufDB8fHx8MTc5NTk2MTc4M3ww&ixlib=rb-4.1.0&q=85",
+      "geometric_tower": "https://images.unsplash.com/photo-1574848296471-28f79a036f79?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1Mjh8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBjb21tZXJjaWFsJTIwc2t5c2NyYXBlciUyMGFyY2hpdGVjdHVyZSUyMGJ1aWxkaW5nfGVufDB8fHx8MTc5NTk2MTc4M3ww&ixlib=rb-4.1.0&q=85",
+      "urban_skyline": "https://images.unsplash.com/photo-1541447271487-09612b3f49f7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1Mjh8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBjb21tZXJjaWFsJTIwc2t5c2NyYXBlciUyMGFyY2hpdGVjdHVyZSUyMGJ1aWxkaW5nfGVufDB8fHx8MTc5NTk2MTc4M3ww&ixlib=rb-4.1.0&q=85"
+    },
+    "field_technicians_and_engineers": {
+      "technician_inspecting_industrial_line": "https://images.unsplash.com/photo-1748256086767-8974ee677f77?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjh8MHwxfHNlYXJjaHwyfHxzbWFydCUyMGZhY2lsaXR5JTIwZW5naW5lZXIlMjB0ZWNobmljaWFuJTIwdGFibGV0JTIwaW5zcGVjdGlvbnxlbnwwfHx8fDE3OTU5NjE3ODN8MA&ixlib=rb-4.1.0&q=85",
+      "engineer_facility_checklist": "https://images.unsplash.com/photo-1748255882537-cbe88b145305?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjh8MHwxfHNlYXJjaHwzfHxzbWFydCUyMGZhY2lsaXR5JTIwZW5naW5lZXIlMjB0ZWNobmljaWFuJTIwdGFibGV0JTIwaW5zcGVjdGlvbnxlbnwwfHx8fDE3OTU5NjE3ODN8MA&ixlib=rb-4.1.0&q=85",
+      "technician_helmet_smart_sensor": "https://images.unsplash.com/photo-1748027869634-fc2e545cfb0c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjh8MHwxfHNlYXJjaHwxfHxzbWFydCUyMGZhY2lsaXR5JTIwZW5naW5lZXIlMjB0ZWNobmljaWFuJTIwdGFibGV0JTIwaW5zcGVjdGlvbnxlbnwwfHx8fDE3OTU5NjE3ODN8MA&ixlib=rb-4.1.0&q=85",
+      "factory_automation_walkthrough": "https://images.unsplash.com/photo-1748347084012-075796185d56?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjh8MHwxfHNlYXJjaHw0fHxzbWFydCUyMGZhY2lsaXR5JTIwZW5naW5lZXIlMjB0ZWNobmljaWFuJTIwdGFibGV0JTIwaW5zcGVjdGlvbnxlbnwwfHx8fDE3OTU5NjE3ODN8MA&ixlib=rb-4.1.0&q=85"
+    },
+    "healthcare_and_facilities": {
+      "hospital_lobby_reception": "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwxfHxob3NwaXRhbCUyMGludGVyaW9yfGVufDB8fHx8MTc5NTk2MTc4OXww&ixlib=rb-4.1.0&q=85",
+      "hospital_clinical_corridor": "https://images.unsplash.com/photo-1777269749032-d8d458ae594d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwzfHxob3NwaXRhbCUyMGludGVyaW9yfGVufDB8fHx8MTc5NTk2MTc4OXww&ixlib=rb-4.1.0&q=85",
+      "critical_ward_equipment": "https://images.unsplash.com/photo-1538108149393-fbbd81895907?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwyfHxob3NwaXRhbCUyMGludGVyaW9yfGVufDB8fHx8MTc5NTk2MTc4OXww&ixlib=rb-4.1.0&q=85"
+    }
+  },
+  "motion_and_interactions": {
+    "libraries": {
+      "framer_motion": "framer-motion (v11 installed)",
+      "lenis": "Smooth momentum scrolling for high-end digital agency tactile feel",
+      "lucide_react": "Icon set already configured in project"
+    },
+    "animations_list": [
+      {
+        "name": "Kinetic Hero Mask Reveal",
+        "effect": "Staggered line reveal with translateY(100% -> 0%) and opacity (0 -> 1) over 0.75s easeOutCubic"
+      },
+      {
+        "name": "Signature On-Load Moment",
+        "effect": "Pulsing system radar ring + real-time ping simulation ('99.98% Telemetry Node Active • 4,821 Connected Facilities')"
+      },
+      {
+        "name": "Horizontal Scroll Product Carousel",
+        "effect": "Silky snap-to-item slide transition with dynamic touch drag, mouse wheel fallback, and auto-centering"
+      },
+      {
+        "name": "Live Interactive Dashboard Mockup",
+        "effect": "Subtle 3D tilt perspective (perspective: 1200px, rotateX: 4deg, rotateY: -3deg) with live hovering telemetry nodes that trigger real tooltips"
+      },
+      {
+        "name": "Slow Editorial Ribbon Marquee",
+        "effect": "Gentle infinite translate-x loop at 25s per loop showing client impact stats and enterprise validation quotes"
+      }
+    ]
+  },
+  "component_architecture": {
+    "components": [
+      {
+        "name": "Navbar",
+        "path": "src/components/layout/Navbar.js",
+        "description": "Sticky crystal glass header with brand SVG circuit logo, active route highlighting, desktop dropdowns, mobile drawer, and high-visibility Demo CTA"
+      },
+      {
+        "name": "Footer",
+        "path": "src/components/layout/Footer.js",
+        "description": "Deep obsidian slate (#0B132B) high-contrast enterprise footer with large typographic presence, module directory, compliance badges, newsletter, and legal credentials"
+      },
+      {
+        "name": "HeroSection",
+        "path": "src/components/home/HeroSection.js",
+        "description": "Kinetic line reveal, brand gradient badge, dual action CTAs, proof metric strip, and interactive 3D command center mockup with live simulated alerts"
+      },
+      {
+        "name": "ModuleCarousel",
+        "path": "src/components/home/ModuleCarousel.js",
+        "description": "Horizontal 20-module responsive slider with category filter pills, progress gauge, card hover elevation, and rapid quick-view inspector"
+      },
+      {
+        "name": "BentoFeatures",
+        "path": "src/components/home/BentoFeatures.js",
+        "description": "Mode A Asymmetric Bento Grid mixing deep dark AI card with precision white telemetry cards and live KPI counters"
+      },
+      {
+        "name": "IndustrySelector",
+        "path": "src/components/home/IndustrySelector.js",
+        "description": "Tabbed interactive showcase pairing real high-res photography of hospitals, towers, plants, and hotels with operational metrics"
+      },
+      {
+        "name": "MobileExperienceShowcase",
+        "path": "src/components/home/MobileExperienceShowcase.js",
+        "description": "Frontline technician interactive preview with real-time barcode scan demo and work order dispatch simulation"
+      },
+      {
+        "name": "SocialProofAndSLA",
+        "path": "src/components/home/SocialProofAndSLA.js",
+        "description": "Audited metrics: 38% reduction in energy spend, 64% faster MTTR, 99.98% uptime, SOC2 & ISO badges"
+      },
+      {
+        "name": "DemoSchedulerModal",
+        "path": "src/components/common/DemoSchedulerModal.js",
+        "description": "Interactive enterprise demo qualification form with step validation, facility size calculator, and toast confirmation"
+      }
+    ]
+  },
+  "testing_and_accessibility": {
+    "data_testid_rule": "Every button, link, interactive card, input, and key metric element MUST have a unique data-testid matching kebab-case convention (e.g. data-testid='hero-book-demo-btn', data-testid='module-card-preventive-maintenance')",
+    "contrast_rule": "Strict WCAG AA / APCA compliance: minimum 4.5:1 for body copy against light backgrounds, minimum 3:1 for large headers",
+    "touch_targets": "Minimum 44px by 44px clickable target areas for mobile buttons and controls"
+  },
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "Never produce generic centered AI-slop layouts. Emphasize asymmetry, breathing room, and purposeful typographic hierarchy.",
+    "Do NOT use pure #000000 or generic gray backgrounds. Use tinted slate (#0F172A, #F8FAFC) and crisp 1px borders (#E2E8F0).",
+    "Use real corporate photography provided in this guideline for skyscrapers, industrial plants, and hospitals. Never use generic cliparts or cartoon icons.",
+    "Make sure the 20-module horizontal carousel operates smoothly on desktop and mobile with visible arrow controls and swipe/drag feel.",
+    "Logo MUST be rendered as an inline precision SVG with the circuit-board 'T' mark utilizing the blue-to-green gradient.",
+    "Include rich content across all pages (Home, Platform, Industries, Modules, Mobile App, About, Contact, Demo, Login) so the platform feels complete, enterprise-grade, and immediately production-ready.",
+    "All interactive elements must feature distinct hover, active, and focus states with visible micro-animations.",
+    "Add data-testid attributes to all buttons, navigation links, module cards, industry tabs, inputs, and submission confirmations."
+  ]
+}

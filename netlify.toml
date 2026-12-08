@@ -1,0 +1,31 @@
+# Netlify build configuration
+#
+# The React app lives in frontend/, not at the repo root, so `base` points there.
+# Every other path in this file is resolved relative to that base.
+
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "build"
+
+[build.environment]
+  # react-scripts 5 is unmaintained and breaks on very new Node versions.
+  # 20 is LTS and the version this project was verified against.
+  NODE_VERSION = "20"
+
+# Single-page-app routing.
+# React Router handles /platform, /modules/:slug, etc. in the browser, but a
+# direct visit or refresh makes Netlify look for a real file at that path and
+# return 404. This serves index.html for anything that isn't a real file and
+# lets the router take over. Status 200, not 301 — the URL must stay intact.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Long-cache the fingerprinted bundles. Their filenames change on every build,
+# so they can never go stale.
+[[headers]]
+  for = "/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
