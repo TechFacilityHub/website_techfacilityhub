@@ -4,7 +4,11 @@ import { FOUNDER } from "../../data/content";
 
 export default function FounderSection() {
   return (
-    <section className="relative py-16 lg:py-20 overflow-hidden" data-testid="founder-section">
+    <section
+      id="founder"
+      className="relative py-16 lg:py-20 overflow-hidden scroll-mt-24"
+      data-testid="founder-section"
+    >
       <div className="absolute inset-0 bg-gradient-to-br from-brand-softblue via-white to-brand-softgreen" />
       <div className="container-x relative">
         <Reveal>

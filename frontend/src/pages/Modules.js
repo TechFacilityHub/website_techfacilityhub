@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { SectionHead } from "../components/common/Reveal";
 import ModuleCarousel from "../components/home/ModuleCarousel";
+import { MODULES, MODULES_AVAILABLE_COUNT, MODULES_PLANNED_COUNT } from "../data/content";
 
 export default function Modules() {
   return (
@@ -9,13 +10,17 @@ export default function Modules() {
       <div className="container-x">
         <SectionHead
           eyebrow="Platform Modules"
-          title="Explore All 20 TF-HUB Modules"
-          sub="Fourteen modules are live and available today. Six more are planned on our product roadmap — clearly marked as Coming Soon."
+          title={`Explore All ${MODULES.length} TF-HUB Modules`}
+          sub={
+            MODULES_PLANNED_COUNT > 0
+              ? `${MODULES_AVAILABLE_COUNT} modules are live and available today. ${MODULES_PLANNED_COUNT} more ${MODULES_PLANNED_COUNT === 1 ? "is" : "are"} planned on our product roadmap — clearly marked as Coming Soon.`
+              : `All ${MODULES_AVAILABLE_COUNT} modules are live and available today.`
+          }
           className="mb-14"
         />
         <ModuleCarousel />
         <p className="mt-10 text-center text-sm text-slate-500" data-testid="modules-page-note">
-          Detailed pages are available for each of the 14 available modules — open any card and click View Details.
+          Detailed pages are available for each of the {MODULES_AVAILABLE_COUNT} available modules — open any card and click View Details.
         </p>
       </div>
     </main>

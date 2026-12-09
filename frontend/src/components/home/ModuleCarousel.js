@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, ArrowRight, Clock3 } from "lucide-react";
-import { MODULES } from "../../data/content";
+import { MODULES, MODULES_AVAILABLE_COUNT, MODULES_PLANNED_COUNT } from "../../data/content";
 import { SHOW_DEMO } from "../../constants/features";
 
 const AUTOPLAY_MS = 4500;
@@ -48,7 +48,8 @@ export default function ModuleCarousel() {
     >
       <div className="flex items-center justify-between mb-8 gap-4">
         <p className="text-sm font-semibold text-slate-500">
-          <span className="text-brand-blue font-bold">14 modules available today</span> · 6 planned on the roadmap
+          <span className="text-brand-blue font-bold">{MODULES_AVAILABLE_COUNT} modules available today</span>
+          {MODULES_PLANNED_COUNT > 0 && ` · ${MODULES_PLANNED_COUNT} planned on the roadmap`}
         </p>
         <div className="flex gap-2.5">
           <button
@@ -144,7 +145,7 @@ export default function ModuleCarousel() {
               ) : (
                 <p className="mt-4 text-[13px] font-semibold text-slate-400">
                   This module is on the TF-HUB product roadmap and is not yet available.
-                  {SHOW_DEMO && " Book a demo to see our current 14 modules."}
+                  {SHOW_DEMO && ` Book a demo to see our current ${MODULES_AVAILABLE_COUNT} modules.`}
                 </p>
               )}
             </div>

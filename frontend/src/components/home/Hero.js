@@ -52,7 +52,7 @@ export default function Hero() {
               <span className="absolute inline-flex w-full h-full rounded-full bg-brand-emerald animate-pulse-ring" />
               <span className="relative inline-flex w-2 h-2 rounded-full bg-brand-emerald" />
             </span>
-            <span className="text-xs font-bold text-slate-600 tracking-wide">AI-Enabled Digital Facility Management</span>
+            <span className="text-xs font-bold text-slate-600 tracking-wide">Digital Facility Management</span>
           </motion.div>
 
           <h1 className="mt-6 font-display font-extrabold tracking-tight text-slate-900 text-4xl sm:text-5xl lg:text-[3.6rem] leading-[1.06]">

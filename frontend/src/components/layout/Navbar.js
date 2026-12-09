@@ -20,6 +20,19 @@ export default function Navbar() {
 
   useEffect(() => setOpen(false), [location.pathname]);
 
+  // The founder section is rendered on every page (in App.js, above the
+  // footer), so this never needs to change route first.
+  const scrollToFounder = () => {
+    setOpen(false);
+    const el = document.getElementById("founder");
+    if (!el) return;
+    if (window.lenis) {
+      window.lenis.scrollTo(el, { offset: -80 });
+    } else {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
@@ -47,6 +60,14 @@ export default function Navbar() {
               {l.label}
             </NavLink>
           ))}
+          <button
+            type="button"
+            onClick={scrollToFounder}
+            data-testid="nav-link-contact-us"
+            className="px-4 py-2 rounded-full text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+          >
+            Contact Us
+          </button>
         </nav>
 
         {SHOW_DEMO && (
@@ -96,6 +117,14 @@ export default function Navbar() {
                   {l.label}
                 </NavLink>
               ))}
+              <button
+                type="button"
+                onClick={scrollToFounder}
+                data-testid="nav-mobile-link-contact-us"
+                className="px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 text-left"
+              >
+                Contact Us
+              </button>
               {SHOW_DEMO && (
                 <div className="flex gap-3 pt-3">
                   <Link to="/book-demo" data-testid="nav-mobile-book-demo" className="flex-1 text-center px-4 py-3 rounded-xl text-sm font-bold text-white bg-brand-gradient">

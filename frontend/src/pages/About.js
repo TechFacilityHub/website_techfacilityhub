@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Eye, Target, Lightbulb, Building2 } from "lucide-react";
 import { Reveal, SectionHead, Eyebrow } from "../components/common/Reveal";
-import { SITE, IMAGES } from "../data/content";
+import { SITE, IMAGES, MODULES_AVAILABLE_COUNT } from "../data/content";
 import { SHOW_DEMO } from "../constants/features";
 
 export default function About() {
@@ -21,7 +21,7 @@ export default function About() {
         <div className="container-x grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <Reveal>
             <p className="text-lg text-slate-700 leading-relaxed">
-              <strong className="text-slate-900">{SITE.legalName}</strong> is an AI-enabled digital facility management
+              <strong className="text-slate-900">{SITE.legalName}</strong> is a digital facility management
               software company. Under the brand <strong className="text-slate-900">TF-HUB</strong>, we build one
               integrated platform that brings asset tracking, maintenance workflows, housekeeping, utilities, vendors,
               compliance, finance and workforce management together — replacing paper registers, spreadsheets and
@@ -46,7 +46,7 @@ export default function About() {
           {[
             { icon: Eye, title: "Our Vision", text: "To become a leading digital facility management technology platform.", tint: "from-blue-500 to-cyan-500" },
             { icon: Target, title: "Our Mission", text: "To simplify facility operations through smart software, automation and connected digital solutions.", tint: "from-cyan-500 to-emerald-500" },
-            { icon: Lightbulb, title: "Innovation Focus", text: "Continuous product innovation across all 14 modules — with IoT and AI-powered capabilities on our roadmap.", tint: "from-emerald-500 to-green-500" },
+            { icon: Lightbulb, title: "Innovation Focus", text: `Continuous product innovation across all ${MODULES_AVAILABLE_COUNT} modules — with new capabilities on our roadmap.`, tint: "from-emerald-500 to-green-500" },
           ].map((c, i) => (
             <Reveal key={c.title} delay={i * 0.1}>
               <div className="h-full rounded-3xl bg-white ring-1 ring-slate-200 p-8 hover:shadow-xl transition-shadow" data-testid={`about-card-${i + 1}`}>

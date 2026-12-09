@@ -63,7 +63,13 @@ export const NAV_LINKS = [
   { label: "Mobile App", to: "/mobile-app" },
 ];
 
-export const MODULES = [
+// Modules hidden from the public site. Nothing is deleted — take a number out
+// of this list and that module reappears everywhere it used to: the carousel,
+// the Modules page, the footer list, and its own detail page. Counts shown on
+// the site are derived from the filtered list below, so they stay correct.
+const HIDDEN_MODULES = [13, 15, 16, 17, 19, 20];
+
+const ALL_MODULES = [
   {
     num: 1,
     slug: "user-management",
@@ -377,10 +383,40 @@ export const MODULES = [
   { num: 15, slug: null, name: "IoT Integration", status: "planned", desc: "Connect sensors and equipment telemetry into the platform for live monitoring.", features: [] },
   { num: 16, slug: null, name: "AI-Powered Capabilities", status: "planned", desc: "Intelligent insights, anomaly detection and smart recommendations on facility data.", features: [] },
   { num: 17, slug: null, name: "Inventory & Spare Parts", status: "planned", desc: "Stores, spare parts stock and consumption linked to work orders.", features: [] },
-  { num: 18, slug: null, name: "Visitor Management", status: "planned", desc: "Digital visitor check-in, badges and host notifications.", features: [] },
+  {
+    num: 18,
+    slug: "visitor-management",
+    name: "Visitor Management",
+    status: "available",
+    image: IMAGES.officeAlt,
+    desc: "Digital visitor check-in, badges and host notifications.",
+    features: ["Digital visitor check-in", "Visitor badges & passes", "Automatic host notifications"],
+    overview:
+      "Replace the paper visitor register at every gate and reception. Visitors are captured digitally, issued a badge, and the host is notified the moment their guest arrives — with a searchable record of who entered, when and why.",
+    capabilities: [
+      "Digital visitor check-in and check-out",
+      "Visitor badges and gate passes",
+      "Automatic host notification on arrival",
+      "Searchable visitor history per site",
+    ],
+    benefits: [
+      "No paper visitor registers at the gate",
+      "Faster reception handling at peak hours",
+      "Complete audit trail of site entry",
+    ],
+  },
   { num: 19, slug: null, name: "Energy Monitoring", status: "planned", desc: "Deeper energy analytics and optimization recommendations across buildings.", features: [] },
   { num: 20, slug: null, name: "Space & Desk Booking", status: "planned", desc: "Meeting rooms, desks and shared facility space reservations.", features: [] },
 ];
+
+// Renumbered 1..N after filtering, so the badges on the cards stay in an
+// unbroken ascending run instead of showing the gaps left by hidden modules.
+// `num` above is the stable identity used by HIDDEN_MODULES; this is display only.
+export const MODULES = ALL_MODULES
+  .filter((m) => !HIDDEN_MODULES.includes(m.num))
+  .map((m, i) => ({ ...m, num: i + 1 }));
+export const MODULES_AVAILABLE_COUNT = MODULES.filter((m) => m.status === "available").length;
+export const MODULES_PLANNED_COUNT = MODULES.filter((m) => m.status === "planned").length;
 
 export const INDUSTRIES = [
   {
@@ -581,7 +617,7 @@ export const INDUSTRIES = [
       "Documented proof of every task",
       "Site-level cost and performance visibility",
     ],
-    moduleNames: ["User Management", "Department & Locations", "Checklist Management", "HR, Payroll & Attendance Management", "Reports & Analytics"],
+    moduleNames: ["User Management", "Department & Locations", "Checklist Management", "Reports & Analytics"],
   },
 ];
 
@@ -609,7 +645,7 @@ export const BENEFITS = [
 
 export const TECH_ITEMS = [
   { name: "Cloud-Based Platform", desc: "Secure cloud hosting with access from anywhere.", status: "available" },
-  { name: "Mobile Application", desc: "Android and iOS apps for field teams and managers.", status: "available" },
+  { name: "Progressive Web App (PWA)", desc: "Installs to the home screen on any Android or iOS phone — no app store download, no update prompts.", status: "available" },
   { name: "API Integration", desc: "REST APIs to connect with your existing business systems.", status: "available" },
   { name: "QR Code Technology", desc: "QR-coded assets and locations for instant field identification.", status: "available" },
   { name: "Role-Based Access Control", desc: "Module and feature-level permissions per role.", status: "available" },
@@ -645,13 +681,19 @@ export const APP_WORKFLOW = [
   "Manager Approves",
 ];
 
+// TF-HUB ships as a Progressive Web App, not a native store download. These are
+// the app-like capabilities that gives field staff on their phone.
+export const PWA_FEATURES = [
+  { name: "Installs to the home screen", desc: "Add to Home Screen from the browser — own icon, full screen, no browser bars.", icon: "download" },
+  { name: "Works with poor signal", desc: "Keeps working in basements, plant rooms and lifts, then syncs when the connection returns.", icon: "wifi-off" },
+  { name: "Push notifications", desc: "New tickets and escalations reach the technician's phone the moment they are raised.", icon: "bell" },
+  { name: "Camera & QR scanning", desc: "Scan asset QR codes and capture photo proof directly from the device camera.", icon: "scan" },
+  { name: "Always the latest version", desc: "Updates arrive automatically — nobody has to approve a store update or reinstall.", icon: "refresh" },
+  { name: "No app store approval", desc: "Roll out to a whole site by sharing a link. Nothing to publish, nothing to download.", icon: "link" },
+];
+
+// Field-staff apps only. Managers work from the web dashboard, not a phone.
 export const OTHER_APPS = [
-  {
-    name: "Manager Mobile App",
-    desc: "Approve requests, assign tickets, verify completed work and monitor operations from anywhere.",
-    screen: "manager",
-    points: ["Approve & assign tickets", "Live operations view", "Verify completed work", "Team performance at a glance"],
-  },
   {
     name: "Housekeeping Mobile App",
     desc: "Area-wise schedules, task completion with photo proof and supervisor verification — on the cleaner's phone.",

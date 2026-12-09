@@ -52,6 +52,9 @@ function ScrollToTop() {
 function LenisSetup() {
   useEffect(() => {
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    // Exposed so in-page anchors (e.g. the navbar's Contact Us) can scroll
+    // through Lenis. A native scrollIntoView fights Lenis's own rAF loop.
+    window.lenis = lenis;
     let raf;
     const loop = (time) => {
       lenis.raf(time);
@@ -61,6 +64,7 @@ function LenisSetup() {
     return () => {
       cancelAnimationFrame(raf);
       lenis.destroy();
+      delete window.lenis;
     };
   }, []);
   return null;

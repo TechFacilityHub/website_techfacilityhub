@@ -7,7 +7,7 @@ import { Reveal, SectionHead } from "../components/common/Reveal";
 import DemoForm from "../components/common/DemoForm";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { BENEFITS, TECH_ITEMS, INDUSTRIES } from "../data/content";
+import { BENEFITS, TECH_ITEMS, INDUSTRIES, MODULES, MODULES_AVAILABLE_COUNT, MODULES_PLANNED_COUNT } from "../data/content";
 import { SHOW_DEMO } from "../constants/features";
 
 function IndustriesGrid() {
@@ -48,8 +48,12 @@ export default function Home() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
             <SectionHead
               eyebrow="Platform Modules"
-              title="20 Modules. One Complete Facility Operating System."
-              sub="Fourteen production-ready modules cover every facility function — with six more on the roadmap."
+              title={`${MODULES.length} Modules. One Complete Facility Operating System.`}
+              sub={
+                MODULES_PLANNED_COUNT > 0
+                  ? `${MODULES_AVAILABLE_COUNT} production-ready modules cover every facility function — with ${MODULES_PLANNED_COUNT} more on the roadmap.`
+                  : `${MODULES_AVAILABLE_COUNT} production-ready modules cover every facility function.`
+              }
             />
             <Reveal delay={0.1}>
               <Link to="/modules" data-testid="home-modules-view-all" className="shrink-0 inline-flex items-center gap-2 rounded-full ring-1 ring-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-800 hover:ring-brand-cyan hover:text-brand-blue transition-all">
@@ -183,7 +187,7 @@ export default function Home() {
             />
             <Reveal delay={0.15}>
               <ul className="mt-8 space-y-3.5">
-                {["Guided walkthrough of all 14 modules", "Mobile app demonstration for field teams", "Industry-specific use cases", "Clear implementation roadmap"].map((p) => (
+                {[`Guided walkthrough of all ${MODULES_AVAILABLE_COUNT} modules`, "Mobile app demonstration for field teams", "Industry-specific use cases", "Clear implementation roadmap"].map((p) => (
                   <li key={p} className="flex items-start gap-3 text-sm font-semibold text-slate-700">
                     <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-gradient shrink-0" /> {p}
                   </li>

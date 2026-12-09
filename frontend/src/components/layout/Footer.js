@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Mail, Phone, Globe, Linkedin, MessageCircle, MapPin } from "lucide-react";
 import Logo from "./Logo";
-import { SITE, NAV_LINKS, INDUSTRIES, MODULES } from "../../data/content";
+import { SITE, NAV_LINKS, INDUSTRIES, MODULES, MODULES_AVAILABLE_COUNT } from "../../data/content";
 
 export default function Footer() {
   return (
@@ -12,7 +12,7 @@ export default function Footer() {
           <div className="lg:col-span-4">
             <Logo dark />
             <p className="mt-5 text-sm leading-relaxed text-slate-400 max-w-sm">
-              {SITE.legalName} — AI-enabled digital facility management software. {SITE.tagline}
+              {SITE.legalName} — digital facility management software. {SITE.tagline}
             </p>
             <div className="mt-6 flex flex-col gap-3 text-sm">
               <a href={`mailto:${SITE.email}`} data-testid="footer-email" className="inline-flex items-center gap-2.5 hover:text-white transition-colors">
@@ -77,7 +77,7 @@ export default function Footer() {
               ))}
               <li>
                 <Link to="/modules" data-testid="footer-link-all-modules" className="text-brand-cyan font-semibold hover:text-white transition-colors">
-                  View all 14 modules →
+                  View all {MODULES_AVAILABLE_COUNT} modules →
                 </Link>
               </li>
             </ul>

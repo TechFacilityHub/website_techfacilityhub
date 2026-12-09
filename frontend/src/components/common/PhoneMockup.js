@@ -12,16 +12,6 @@ const SCREENS = {
     ],
     footer: Camera,
   },
-  manager: {
-    header: "Manager · Facilities",
-    rows: [
-      { icon: Bell, title: "3 tickets awaiting approval", tag: "Review", tone: "bg-amber-100 text-amber-700" },
-      { icon: User, title: "Assign to Team B", tag: "Dispatch", tone: "bg-blue-100 text-blue-700" },
-      { icon: CheckCircle2, title: "HK-1173 verified", tag: "Closed", tone: "bg-emerald-100 text-emerald-700" },
-      { icon: ClipboardList, title: "Today: 128 open tasks", tag: "Live", tone: "bg-cyan-100 text-cyan-700" },
-    ],
-    footer: Bell,
-  },
   housekeeping: {
     header: "Housekeeping · Shift A",
     rows: [

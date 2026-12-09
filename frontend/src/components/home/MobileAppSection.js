@@ -10,9 +10,9 @@ export default function MobileAppSection() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
         <div>
           <SectionHead
-            eyebrow="TF-HUB Mobile App"
+            eyebrow="TF-HUB Progressive Web App"
             title="Your Facility Operations. Now in Your Hands."
-            sub="Manage daily facility activities, assign tasks, track maintenance requests and monitor work progress directly through the TF-HUB Mobile Application."
+            sub="Technicians, housekeeping staff and security teams receive tasks, capture proof of work and close jobs from their phone — while managers track everything from the TF-HUB web dashboard. It installs from the browser to the home screen, so there is nothing to download from an app store."
           />
           <Reveal delay={0.15}>
             <Link
@@ -26,7 +26,7 @@ export default function MobileAppSection() {
         </div>
         <Reveal delay={0.1} className="flex justify-center gap-6">
           <PhoneMockup screen="technician" />
-          <PhoneMockup screen="manager" delay={0.15} className="hidden sm:block translate-y-10" />
+          <PhoneMockup screen="housekeeping" delay={0.15} className="hidden sm:block translate-y-10" />
         </Reveal>
       </div>
 
@@ -54,7 +54,7 @@ export default function MobileAppSection() {
         </div>
       </Reveal>
 
-      <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
         {OTHER_APPS.map((a, i) => (
           <Reveal key={a.name} delay={i * 0.1}>
             <div className="h-full rounded-3xl ring-1 ring-slate-200 bg-white p-8 hover:shadow-xl transition-shadow" data-testid={`home-app-card-${a.screen}`}>
