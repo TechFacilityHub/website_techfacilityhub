@@ -40,7 +40,7 @@ export default function Hero() {
       <div className="absolute top-24 -right-40 w-[560px] h-[560px] rounded-full bg-emerald-200/40 blur-[120px]" />
 
       <div className="container-x relative grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-10 items-center">
-        <div className="lg:col-span-6">
+        <div className="lg:col-span-5">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -121,7 +121,7 @@ export default function Hero() {
           ref={ref}
           onMouseMove={onMove}
           onMouseLeave={() => { mx.set(0); my.set(0); }}
-          className="lg:col-span-6 [perspective:1400px]"
+          className="lg:col-span-7 [perspective:1400px]"
           initial={{ opacity: 0, y: 48 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}

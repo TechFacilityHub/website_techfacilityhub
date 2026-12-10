@@ -16,10 +16,20 @@ export const SITE = {
 
 export const FOUNDER = {
   name: "Godugu Venkatesh",
-  role: "Founder",
+  role: "Founder & CEO",
+  company: "Techfacility Hub Private Limited",
+  // Served from frontend/public — referenced by absolute path, not imported.
+  photo: "/founder.jpg",
   phoneDisplay: "+91 81428 21645",
   phoneUrl: "tel:+918142821645",
   email: "goduguvenkatesh@techfacilityhub.com",
+  bio: [
+    "With 13+ years of experience in Facility Management and Technical Operations, Godugu Venkatesh founded Techfacility Hub with a vision to transform traditional facility management into a smart, digital and AI-powered ecosystem.",
+    "Driven by innovation and real-world industry experience, he is committed to eliminating manual processes, improving operational efficiency and building smarter facilities through technology.",
+  ],
+  visionLabel: "His Vision",
+  vision: "Transforming Facility Management Through Smart Digital Innovation.",
+  quote: "From Real-World Challenges to Smart Digital Solutions.",
 };
 
 const U = (id) =>
