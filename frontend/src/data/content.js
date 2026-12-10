@@ -665,9 +665,10 @@ export const TECH_ITEMS = [
   { name: "AI-Powered Capabilities", desc: "Intelligent insights and recommendations on facility data.", status: "planned" },
 ];
 
-export const TECHNICIAN_FEATURES = [
-  { name: "Technician Login", desc: "Secure personal access to assigned work." },
-  { name: "Assigned Maintenance Tickets", desc: "See every job assigned to you in one list." },
+// Features of the single TF-HUB field app, shared by every role that uses it.
+export const FIELD_APP_FEATURES = [
+  { name: "Secure Staff Login", desc: "One login per staff member; the app opens on the work assigned to their role." },
+  { name: "Assigned Tickets", desc: "See every job assigned to you in one list." },
   { name: "Work Order Management", desc: "Accept, progress and close work orders digitally." },
   { name: "Preventive Maintenance Schedules", desc: "Scheduled rounds and PM tasks on your device." },
   { name: "QR Code Asset Scanning", desc: "Scan an asset's QR code to open its record instantly." },
@@ -683,11 +684,11 @@ export const TECHNICIAN_FEATURES = [
 
 export const APP_WORKFLOW = [
   "Manager Creates Ticket",
-  "Technician Receives Notification",
-  "Technician Starts Work",
-  "Updates Work Status",
-  "Uploads Photos",
-  "Completes Work",
+  "Assigned Staff Is Notified",
+  "Work Starts On Site",
+  "Status Updated Live",
+  "Photo Proof Uploaded",
+  "Work Completed",
   "Manager Approves",
 ];
 
@@ -696,24 +697,42 @@ export const APP_WORKFLOW = [
 export const PWA_FEATURES = [
   { name: "Installs to the home screen", desc: "Add to Home Screen from the browser — own icon, full screen, no browser bars.", icon: "download" },
   { name: "Works with poor signal", desc: "Keeps working in basements, plant rooms and lifts, then syncs when the connection returns.", icon: "wifi-off" },
-  { name: "Push notifications", desc: "New tickets and escalations reach the technician's phone the moment they are raised.", icon: "bell" },
+  { name: "Push notifications", desc: "New tickets and escalations reach the assigned staff member's phone the moment they are raised.", icon: "bell" },
   { name: "Camera & QR scanning", desc: "Scan asset QR codes and capture photo proof directly from the device camera.", icon: "scan" },
   { name: "Always the latest version", desc: "Updates arrive automatically — nobody has to approve a store update or reinstall.", icon: "refresh" },
   { name: "No app store approval", desc: "Roll out to a whole site by sharing a link. Nothing to publish, nothing to download.", icon: "link" },
 ];
 
-// Field-staff apps only. Managers work from the web dashboard, not a phone.
-export const OTHER_APPS = [
+// TF-HUB is ONE app, not a separate app per team. Every field staff member
+// installs the same app and signs in; their role decides what they see and the
+// work that reaches them. Managers work from the web dashboard, not a phone.
+export const APP_ROLES = [
   {
-    name: "Housekeeping Mobile App",
-    desc: "Area-wise schedules, task completion with photo proof and supervisor verification — on the cleaner's phone.",
-    screen: "housekeeping",
+    key: "technician",
+    name: "Maintenance & Technical",
+    icon: "wrench",
+    desc: "Breakdown and preventive jobs, asset scanning, spare parts and photo proof of every repair.",
+    points: ["Assigned work orders", "QR asset scanning", "PM rounds and checklists", "Before and after photos"],
+  },
+  {
+    key: "housekeeping",
+    name: "Housekeeping",
+    icon: "sparkles",
+    desc: "Area-wise cleaning schedules completed on the floor and verified by the supervisor.",
     points: ["Daily area schedules", "Photo proof of cleaning", "Checklist completion", "Supervisor verification"],
   },
   {
-    name: "Security Mobile App",
-    desc: "Shift instructions, incident capture and gate records digitized for every security post.",
-    screen: "security",
+    key: "laundry",
+    name: "Laundry",
+    icon: "shirt",
+    desc: "Linen requests, collection and delivery tracked against every department and room.",
+    points: ["Linen requests", "Collection and delivery", "Soiled and fresh stock counts", "Department-wise records"],
+  },
+  {
+    key: "security",
+    name: "Security",
+    icon: "shield-check",
+    desc: "Shift instructions, incident capture and gate records digitized for every post.",
     points: ["Shift instructions", "Incident reporting", "Gate pass records", "Shift handover logs"],
   },
 ];

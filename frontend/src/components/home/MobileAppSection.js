@@ -1,8 +1,15 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Smartphone, MonitorSmartphone } from "lucide-react";
+import { ArrowRight, Smartphone, MonitorSmartphone, Wrench, Sparkles, Shirt, ShieldCheck } from "lucide-react";
 import { Reveal, SectionHead } from "../common/Reveal";
 import PhoneMockup from "../common/PhoneMockup";
-import { APP_WORKFLOW, OTHER_APPS } from "../../data/content";
+import { APP_WORKFLOW, APP_ROLES } from "../../data/content";
+
+const ROLE_ICONS = {
+  wrench: Wrench,
+  sparkles: Sparkles,
+  shirt: Shirt,
+  "shield-check": ShieldCheck,
+};
 
 export default function MobileAppSection() {
   return (
@@ -12,7 +19,7 @@ export default function MobileAppSection() {
           <SectionHead
             eyebrow="TF-HUB Progressive Web App"
             title="Your Facility Operations. Now in Your Hands."
-            sub="Technicians, housekeeping staff and security teams receive tasks, capture proof of work and close jobs from their phone — while managers track everything from the TF-HUB web dashboard. It installs from the browser to the home screen, so there is nothing to download from an app store."
+            sub="One app for every field team. Maintenance, housekeeping, laundry and security staff all use the same TF-HUB app — their role decides the work that reaches them. They capture proof and close jobs from their phone, while managers track everything from the web dashboard. It installs from the browser to the home screen, so there is nothing to download from an app store."
           />
           <Reveal delay={0.15}>
             <Link
@@ -24,9 +31,8 @@ export default function MobileAppSection() {
             </Link>
           </Reveal>
         </div>
-        <Reveal delay={0.1} className="flex justify-center gap-6">
-          <PhoneMockup screen="technician" />
-          <PhoneMockup screen="housekeeping" delay={0.15} className="hidden sm:block translate-y-10" />
+        <Reveal delay={0.1} className="flex justify-center">
+          <PhoneMockup />
         </Reveal>
       </div>
 
@@ -54,25 +60,45 @@ export default function MobileAppSection() {
         </div>
       </Reveal>
 
-      <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-        {OTHER_APPS.map((a, i) => (
-          <Reveal key={a.name} delay={i * 0.1}>
-            <div className="h-full rounded-3xl ring-1 ring-slate-200 bg-white p-8 hover:shadow-xl transition-shadow" data-testid={`home-app-card-${a.screen}`}>
-              <h4 className="font-display font-bold text-lg text-slate-900">{a.name}</h4>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">{a.desc}</p>
-              <ul className="mt-5 space-y-2.5">
-                {a.points.map((p) => (
-                  <li key={p} className="flex items-start gap-2 text-[13px] font-semibold text-slate-700">
-                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-gradient shrink-0" /> {p}
-                  </li>
-                ))}
-              </ul>
-              <Link to="/mobile-app" className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-brand-blue hover:text-brand-emerald transition-colors">
-                Learn more <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </Reveal>
-        ))}
+      <div className="mt-16">
+        <Reveal className="text-center">
+          <h3 className="font-display font-bold text-slate-900 text-xl sm:text-2xl">
+            One App. Every Field Team.
+          </h3>
+          <p className="mt-3 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+            No separate app per department — everyone installs the same TF-HUB app, and their role decides what
+            they see.
+          </p>
+        </Reveal>
+
+        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {APP_ROLES.map((r, i) => {
+            const Icon = ROLE_ICONS[r.icon] ?? Smartphone;
+            return (
+              <Reveal key={r.key} delay={(i % 4) * 0.08}>
+                <div
+                  className="h-full rounded-3xl ring-1 ring-slate-200 bg-white p-6 hover:shadow-xl transition-shadow"
+                  data-testid={`home-app-role-${r.key}`}
+                >
+                  <span className="grid place-items-center w-11 h-11 rounded-xl bg-brand-softblue">
+                    <Icon className="w-5 h-5 text-brand-blue" />
+                  </span>
+                  <h4 className="mt-4 font-display font-bold text-slate-900">{r.name}</h4>
+                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">{r.desc}</p>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
+
+        <Reveal delay={0.1} className="mt-8 text-center">
+          <Link
+            to="/mobile-app"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-blue hover:text-brand-emerald transition-colors"
+          >
+            See what each role gets <ArrowRight className="w-4 h-4" />
+          </Link>
+        </Reveal>
       </div>
     </div>
   );

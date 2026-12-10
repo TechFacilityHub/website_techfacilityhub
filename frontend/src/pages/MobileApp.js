@@ -1,8 +1,11 @@
-import { CheckCircle2, Smartphone, Download, WifiOff, Bell, ScanLine, RefreshCw, Link2 } from "lucide-react";
+import {
+  CheckCircle2, Smartphone, Download, WifiOff, Bell, ScanLine, RefreshCw, Link2,
+  Wrench, Sparkles, Shirt, ShieldCheck,
+} from "lucide-react";
 import { Reveal, SectionHead, Eyebrow } from "../components/common/Reveal";
 import PhoneMockup from "../components/common/PhoneMockup";
 import DemoForm from "../components/common/DemoForm";
-import { TECHNICIAN_FEATURES, APP_WORKFLOW, OTHER_APPS, PWA_FEATURES } from "../data/content";
+import { FIELD_APP_FEATURES, APP_WORKFLOW, APP_ROLES, PWA_FEATURES } from "../data/content";
 import { SHOW_DEMO } from "../constants/features";
 
 const PWA_ICONS = {
@@ -12,6 +15,13 @@ const PWA_ICONS = {
   scan: ScanLine,
   refresh: RefreshCw,
   link: Link2,
+};
+
+const ROLE_ICONS = {
+  wrench: Wrench,
+  sparkles: Sparkles,
+  shirt: Shirt,
+  "shield-check": ShieldCheck,
 };
 
 export default function MobileApp() {
@@ -27,9 +37,9 @@ export default function MobileApp() {
               Your Facility Operations. <span className="text-gradient">Now in Your Hands.</span>
             </h1>
             <p className="mt-6 text-lg text-slate-600 leading-relaxed">
-              Built for the teams on the floor. Technicians, housekeeping staff and security receive their tasks,
-              capture proof of work and close jobs from their phone — while managers track it all from the TF-HUB
-              web dashboard.
+              One app for the whole floor. Maintenance, housekeeping, laundry and security staff all use the same
+              TF-HUB app — their role decides the work that reaches them. They receive tasks, capture proof and close
+              jobs from their phone, while managers track it all from the TF-HUB web dashboard.
             </p>
             <p className="mt-4 text-base text-slate-600 leading-relaxed">
               TF-HUB installs straight from the browser as a Progressive Web App. Staff add it to their home screen
@@ -37,9 +47,8 @@ export default function MobileApp() {
               nothing to download from an app store.
             </p>
           </div>
-          <div className="flex justify-center gap-6">
-            <PhoneMockup screen="technician" />
-            <PhoneMockup screen="housekeeping" delay={0.15} className="hidden sm:block translate-y-10" />
+          <div className="flex justify-center">
+            <PhoneMockup />
           </div>
         </div>
       </section>
@@ -71,18 +80,18 @@ export default function MobileApp() {
         </div>
       </section>
 
-      <section className="py-20 lg:py-28 bg-slate-50" data-testid="technician-features">
+      <section className="py-20 lg:py-28 bg-slate-50" data-testid="field-app-features">
         <div className="container-x">
           <SectionHead
-            eyebrow="Technician Mobile App"
-            title="13 Features Built for the Field"
-            sub="Everything a technician needs to receive work, execute it and close it — without paper, phone calls or guesswork."
+            eyebrow="Inside the App"
+            title={`${FIELD_APP_FEATURES.length} Features Built for the Field`}
+            sub="Everything field staff need to receive work, execute it and close it — without paper, phone calls or guesswork."
             className="mb-14"
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {TECHNICIAN_FEATURES.map((f, i) => (
+            {FIELD_APP_FEATURES.map((f, i) => (
               <Reveal key={f.name} delay={(i % 3) * 0.06}>
-                <div className="h-full rounded-2xl bg-white ring-1 ring-slate-200 p-6 hover:shadow-lg hover:-translate-y-1 transition-all duration-300" data-testid={`technician-feature-${i + 1}`}>
+                <div className="h-full rounded-2xl bg-white ring-1 ring-slate-200 p-6 hover:shadow-lg hover:-translate-y-1 transition-all duration-300" data-testid={`field-app-feature-${i + 1}`}>
                   <div className="flex items-center justify-between">
                     <span className="font-display font-extrabold text-sm text-gradient">{String(i + 1).padStart(2, "0")}</span>
                     <CheckCircle2 className="w-4 h-4 text-brand-emerald" />
@@ -101,7 +110,7 @@ export default function MobileApp() {
           <SectionHead
             eyebrow="Connected Workflow"
             title="From Ticket to Approval — Fully Tracked"
-            sub="Every step between manager and technician happens inside TF-HUB, with a timestamped record of each action."
+            sub="Every step between the manager and the staff member on site happens inside TF-HUB, with a timestamped record of each action."
             className="mb-14"
             center
           />
@@ -129,29 +138,40 @@ export default function MobileApp() {
         </div>
       </section>
 
-      <section className="py-20 lg:py-28 bg-slate-50" data-testid="other-apps-section">
+      <section className="py-20 lg:py-28 bg-slate-50" data-testid="app-roles-section">
         <div className="container-x">
           <SectionHead
-            eyebrow="More TF-HUB Apps"
-            title="Not Just Technicians — Every Field Team Goes Mobile"
-            sub="Dedicated mobile experiences for housekeeping teams and security staff."
+            eyebrow="One App, Every Field Team"
+            title="Same App. Different Work."
+            sub="There is no separate app per department. Maintenance, housekeeping, laundry and security staff install the same TF-HUB app — their role decides the screens they see and the tasks that reach them."
             className="mb-16"
+            center
           />
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 max-w-3xl mx-auto">
-            {OTHER_APPS.map((a, i) => (
-              <div key={a.name} className="flex flex-col items-center text-center">
-                <PhoneMockup screen={a.screen} delay={i * 0.12} />
-                <h3 className="mt-8 font-display font-bold text-xl text-slate-900">{a.name}</h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed max-w-xs">{a.desc}</p>
-                <ul className="mt-4 space-y-2 text-left">
-                  {a.points.map((p) => (
-                    <li key={p} className="flex items-start gap-2 text-[13px] font-semibold text-slate-700">
-                      <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-gradient shrink-0" /> {p}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {APP_ROLES.map((r, i) => {
+              const Icon = ROLE_ICONS[r.icon] ?? Smartphone;
+              return (
+                <Reveal key={r.key} delay={(i % 4) * 0.08}>
+                  <div
+                    className="h-full rounded-2xl bg-white ring-1 ring-slate-200 p-6 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+                    data-testid={`app-role-${r.key}`}
+                  >
+                    <span className="grid place-items-center w-11 h-11 rounded-xl bg-brand-softblue">
+                      <Icon className="w-5 h-5 text-brand-blue" />
+                    </span>
+                    <h3 className="mt-4 font-display font-bold text-slate-900">{r.name}</h3>
+                    <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">{r.desc}</p>
+                    <ul className="mt-4 space-y-2">
+                      {r.points.map((p) => (
+                        <li key={p} className="flex items-start gap-2 text-[13px] font-semibold text-slate-700">
+                          <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-gradient shrink-0" /> {p}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -164,7 +184,7 @@ export default function MobileApp() {
             <SectionHead
               eyebrow="Book a Free Demo"
               title="See the Mobile App in Action"
-              sub="We'll demonstrate the technician, housekeeping and security apps live with your facility scenarios."
+              sub="We'll demonstrate the TF-HUB field app live with your facility scenarios, across every role that uses it."
             />
             <Reveal delay={0.15}>
               <div className="mt-8 inline-flex items-center gap-3 rounded-2xl bg-white ring-1 ring-slate-200 px-5 py-4">
