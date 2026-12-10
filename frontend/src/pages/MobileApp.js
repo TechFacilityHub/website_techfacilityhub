@@ -47,8 +47,9 @@ export default function MobileApp() {
               nothing to download from an app store.
             </p>
           </div>
-          <div className="flex justify-center">
-            <PhoneMockup />
+          <div className="flex justify-center gap-6">
+            <PhoneMockup screen="technician" />
+            <PhoneMockup screen="housekeeping" delay={0.15} className="hidden sm:block translate-y-10" />
           </div>
         </div>
       </section>
@@ -147,29 +148,25 @@ export default function MobileApp() {
             className="mb-16"
             center
           />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-14">
             {APP_ROLES.map((r, i) => {
               const Icon = ROLE_ICONS[r.icon] ?? Smartphone;
               return (
-                <Reveal key={r.key} delay={(i % 4) * 0.08}>
-                  <div
-                    className="h-full rounded-2xl bg-white ring-1 ring-slate-200 p-6 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
-                    data-testid={`app-role-${r.key}`}
-                  >
-                    <span className="grid place-items-center w-11 h-11 rounded-xl bg-brand-softblue">
-                      <Icon className="w-5 h-5 text-brand-blue" />
-                    </span>
-                    <h3 className="mt-4 font-display font-bold text-slate-900">{r.name}</h3>
-                    <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">{r.desc}</p>
-                    <ul className="mt-4 space-y-2">
-                      {r.points.map((p) => (
-                        <li key={p} className="flex items-start gap-2 text-[13px] font-semibold text-slate-700">
-                          <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-gradient shrink-0" /> {p}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </Reveal>
+                <div key={r.key} className="flex flex-col items-center text-center" data-testid={`app-role-${r.key}`}>
+                  <PhoneMockup screen={r.key} delay={(i % 4) * 0.1} width="w-[220px] sm:w-[240px] lg:w-full lg:max-w-[240px]" />
+                  <span className="mt-8 grid place-items-center w-11 h-11 rounded-xl bg-brand-softblue">
+                    <Icon className="w-5 h-5 text-brand-blue" />
+                  </span>
+                  <h3 className="mt-3 font-display font-bold text-lg text-slate-900">{r.name}</h3>
+                  <p className="mt-2 text-sm text-slate-600 leading-relaxed max-w-xs">{r.desc}</p>
+                  <ul className="mt-4 space-y-2 text-left">
+                    {r.points.map((p) => (
+                      <li key={p} className="flex items-start gap-2 text-[13px] font-semibold text-slate-700">
+                        <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-gradient shrink-0" /> {p}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               );
             })}
           </div>

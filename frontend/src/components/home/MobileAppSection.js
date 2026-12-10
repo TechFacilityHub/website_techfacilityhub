@@ -31,8 +31,9 @@ export default function MobileAppSection() {
             </Link>
           </Reveal>
         </div>
-        <Reveal delay={0.1} className="flex justify-center">
-          <PhoneMockup />
+        <Reveal delay={0.1} className="flex justify-center gap-6">
+          <PhoneMockup screen="technician" />
+          <PhoneMockup screen="housekeeping" delay={0.15} className="hidden sm:block translate-y-10" />
         </Reveal>
       </div>
 
